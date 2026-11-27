@@ -1,0 +1,80 @@
+CarCraft Project Log - Completed Tasks
+Date: 2026-06-24
+
+Today we successfully transitioned the "CarCraft" Go-based web application from an e-commerce parts store to a high-end automotive customization service and portfolio website. The following tasks were completed:
+
+1. Backend Restructuring (main.go):
+   - Removed legacy cart handlers, categories, and products data structures.
+   - Added Service, Review, and TeamMember structs.
+   - Populated and served mock data for founders (Moin Sattarbhai Kukkad, Yash Dori, Nikunj Rathod) and specialization services.
+
+2. AI Chatbot Prompt Update (CarCraft AI/ai.go):
+   - Refactored the chatbot's system prompt to align with the premium installations advisor persona.
+   - Configured rules to avoid direct parts sales, instruct users to request custom project quotes, and remain professional.
+
+3. AI Knowledge Base Training (knowledge_base.txt):
+   - Implemented a dynamic file reader in the Go AI backend that loads custom QA data from a knowledge base text file.
+   - Created and filled knowledge_base.txt with 10 detailed FAQ Q&A pairs (servicing luxury cars like Mercedes/Audi, accessory installations, parts sourcing, repair price estimation, and appointment bookings).
+
+4. Showcase Gallery Integration (Tamplates/index.html):
+   - Designed a new "Recent Masterpieces" horizontal scroll gallery layout featuring high-end vehicle custom builds (Audi R8 Spyder, Porsche 911 GT3, AMG C63 S, BMW M4, Corvette C8).
+   - Cleaned up legacy cart badges and product list containers.
+
+5. Chatbot Visibility Fix (static/css/style.css):
+   - Restructured styling for the Service, Team, and Review cards to use the premium dark secondary background (#16161a).
+   - Elevated chatbot container's z-index to 9998 in style.css to prevent it from getting hidden or obscured behind site sections on scroll.
+   - Added layout styling, horizontal snaps, and customized scrollbar colors for the portfolios slider track.
+
+6. Premium Booking Form Upgrade (Tamplates/index.html & static/css/style.css):
+   - Transformed the contact form into a detailed consultation booking form, introducing fields for Phone, Vehicle model, Service type select list, Preferred Date, and Preferred Time.
+   - Wrote responsive column grid CSS layout (.form-row) side-by-side on desktop, stacking vertically on mobile.
+   - Configured form inputs to use "color-scheme: dark" to style browser date and time overlay select widgets in dark mode.
+
+--------------------------------------------------------------------------------
+
+Date: 2026-06-29
+
+Today we successfully updated the "CarCraft" web application to align with the real Rajkot business profile and trained the AI chatbot with 120 custom Q&As from the Excel database. The following tasks were completed:
+
+1. Chatbot Knowledge Base Import (knowledge_base.txt):
+   - Converted "CarCraft_QA_Database.xlsx" to "knowledge_base.txt" using a custom Go script.
+   - Extracted 120 custom Questions and Answers (Columns C & D) for the chatbot's memory.
+
+2. AI Chatbot Prompt Alignment (CarCraft AI/ai.go):
+   - Updated systemPrompt in ai.go to refer directly to the FAQ knowledge base.
+   - Configured rules to avoid conflicting mock data and ensure the AI represents the Rajkot premium accessories shop correctly.
+
+3. Import Automation Utility (convert_xlsx.go):
+   - Left a standalone script "convert_xlsx.go" in the root directory for easy future updates to the chatbot database.
+
+4. Website Profile & Info Updates (main.go & index.html):
+   - Replaced mock founders with actual founders: Riyaz Kukkad and Inayat Sekh.
+   - Updated shop address (Nakshatra 6, Gondal Road, Rajkot), email (carcraft.rajkot@gmail.com), phone numbers, and working hours.
+   - Replaced mechanical "Performance Tuning" with "Premium Accessories" to match the accessories-only business model.
+   - Updated the showcase builds gallery (Audi R8, Kia Seltos, Hyundai Creta, Toyota Fortuner, Mahindra Thar).
+
+5. New Product Showcase Section (index.html & style.css):
+   - Added a brand new "Explore Our Products" section on the homepage highlighting the 6 product categories sold.
+   - Linked "Products" section to the header navbar with smooth scrolling.
+   - Designed interactive CSS hover styling, left-border accents, and gradient highlights in style.css.
+
+6. Deployment & Testing:
+   - Successfully compiled the Go workspace and launched the updated web server on port 8081.
+
+--------------------------------------------------------------------------------
+
+Date: 2026-07-02
+
+Today we updated the "CarCraft" web application layout to remove founder photos in favor of name and role text cards. The following tasks were completed:
+
+1. Founder Photos Removal (Tamplates/index.html):
+   - Replaced the image-wrapper component for team members with a clean, vector-based (SVG) user icon avatar wrapper.
+
+2. Styling Refinement (static/css/style.css):
+   - Removed styles related to `.team-image-wrapper` and founder images.
+   - Added styles for `.team-avatar-initials` and `.team-user-icon` to render a modern circular user icon container.
+   - Increased card inner padding (`.team-info`) to `40px 24px` to center the contents and make the textual profile details look spacious and premium.
+
+3. Testing and Local Execution:
+   - Launched the application using `go run main.go`.
+   - Verified that the "About the Team" section layout is fully responsive, contains correct co-founder details, and aligns with the luxury dark aesthetic.

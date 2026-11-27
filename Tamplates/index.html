@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <!-- Link to static CSS stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <!-- Custom SVG Car Icon -->
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42.99L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm11 0c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+                    </svg>
+                    <a href="/">Car Craft</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About Team</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Premium Automotive Accessories</h1>
+                    <p>Your premier destination for high-quality car accessories and installations in Rajkot. We specialize in custom-fit leather seat covers, advanced touchscreen systems, alloy wheels, and custom ambient lighting.</p>
+                    <a href="#contact" class="btn">Book a Consultation</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Transparent background premium black car side angle image -->
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop&q=80" alt="Premium Custom Car">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Work & Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Work & Services</h2>
+            <div class="services-grid">
+                {{range .Services}}
+                <div class="service-card">
+                    <div class="service-image-wrapper">
+                        <img src="{{.IconURL}}" alt="{{.Title}}">
+                    </div>
+                    <div class="service-info">
+                        <h3>{{.Title}}</h3>
+                        <p>{{.Description}}</p>
+                    </div>
+                </div>
+                {{else}}
+                <p>No services available currently.</p>
+                {{end}}
+            </div>
+
+            <!-- Horizontal Showcase Gallery -->
+            <h3 class="subsection-title">Recent Masterpieces</h3>
+            <div class="portfolio-slider">
+                <div class="portfolio-track">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&auto=format&fit=crop&q=80" alt="Bespoke Ambient Lighting Build">
+                        <div class="portfolio-overlay">
+                            <h4>Audi R8</h4>
+                            <p>Fiber-optic starlight headliner & interactive ambient lighting</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop&q=80" alt="Premium DSP Audio Installation">
+                        <div class="portfolio-overlay">
+                            <h4>Kia Seltos</h4>
+                            <p>Premium touchscreen infotainment & speaker upgrades</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?w=800&auto=format&fit=crop&q=80" alt="Premium Seat Cover Installation">
+                        <div class="portfolio-overlay">
+                            <h4>Hyundai Creta</h4>
+                            <p>Custom-fit premium leather seat covers & cabin styling</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop&q=80" alt="Alloy Wheels and Guards">
+                        <div class="portfolio-overlay">
+                            <h4>Toyota Fortuner</h4>
+                            <p>Premium alloy wheels & front guard installation</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&auto=format&fit=crop&q=80" alt="Bespoke Visual Upgrade">
+                        <div class="portfolio-overlay">
+                            <h4>Mahindra Thar</h4>
+                            <p>Rugged roof rails, styling body kit, and off-road alloys</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Explore Our Products</h2>
+            <p class="section-subtitle">We stock and install a wide range of premium car accessories from top manufacturers.</p>
+            <div class="products-grid">
+                
+                <!-- Category 1 -->
+                <div class="product-card" id="product-seat-covers">
+                    <div class="product-icon-wrapper">
+                        <!-- Custom seat cover/comfort icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2c1.1 0 2 .9 2 2v2h-4V4c0-1.1.9-2 2-2zm6 11H6v-2h12v2zm-1-7H7C5.9 6 5 6.9 5 8v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM7 19V8h10v11H7z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Seat Covers & Comfort</h3>
+                        <p>Premium leatherette seat covers, orthopedic pillows, custom-fit 7D floor mats, and styling steering wheel covers.</p>
+                        <span class="product-badge">Top Selling</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="product-card" id="product-infotainment">
+                    <div class="product-icon-wrapper">
+                        <!-- Screen/Infotainment icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Android Screens & Infotainment</h3>
+                        <p>High-responsive Android touchscreen players, Apple CarPlay & Android Auto integration, and dashboard screens.</p>
+                        <span class="product-badge">Latest Tech</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="product-card" id="product-audio">
+                    <div class="product-icon-wrapper">
+                        <!-- Speaker/Audio icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Audio Systems</h3>
+                        <p>Component speakers, high-performance amplifiers, subwoofers, active bass tubes, and soundproofing dampening sheets.</p>
+                        <span class="product-badge">Audiophile Grade</span>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="product-card" id="product-lighting">
+                    <div class="product-icon-wrapper">
+                        <!-- Lighting icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Custom Ambient Lighting</h3>
+                        <p>Multi-color app-controlled LED ambient lights, fiber-optic starlight headliners, LED headlights, and projection fog lamps.</p>
+                        <span class="product-badge">Popular</span>
+                    </div>
+                </div>
+
+                <!-- Category 5 -->
+                <div class="product-card" id="product-alloys">
+                    <div class="product-icon-wrapper">
+                        <!-- Alloy wheel icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Alloy Wheels & Styling</h3>
+                        <p>A broad collection of premium design alloy wheels, chrome styling garnishes, bumper diffusers, and body kits.</p>
+                        <span class="product-badge">Premium Upgrade</span>
+                    </div>
+                </div>
+
+                <!-- Category 6 -->
+                <div class="product-card" id="product-care">
+                    <div class="product-icon-wrapper">
+                        <!-- Essentials icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Car Care & Essentials</h3>
+                        <p>High-end dashcams, high-performance wiper blades, premium perfumes, detailing microfibers, and scratch sprays.</p>
+                        <span class="product-badge">Everyday Needs</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Team Section -->
+    <section class="team-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About the Team</h2>
+            <p class="section-subtitle">Meet the passionate founders behind CarCraft's premium styling accessories and installation center in Rajkot.</p>
+            <div class="team-grid">
+                {{range .TeamMembers}}
+                <div class="team-card">
+                    <div class="team-info">
+                        <div class="team-avatar-initials">
+                            <svg viewBox="0 0 24 24" class="team-user-icon">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+                            </svg>
+                        </div>
+                        <h3>{{.Name}}</h3>
+                        <p class="role">{{.Role}}</p>
+                    </div>
+                </div>
+                {{else}}
+                <p>No team details available.</p>
+                {{end}}
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Client Reviews</h2>
+            <div class="reviews-grid">
+                {{range .Reviews}}
+                <div class="review-card">
+                    <div class="review-stars">
+                        {{if eq .Rating 5}}
+                        ★★★★★
+                        {{else if eq .Rating 4}}
+                        ★★★★☆
+                        {{else}}
+                        ★★★☆☆
+                        {{end}}
+                    </div>
+                    <p class="feedback">"{{.Feedback}}"</p>
+                    <h4 class="customer-name">- {{.CustomerName}}</h4>
+                </div>
+                {{else}}
+                <p>No client reviews yet.</p>
+                {{end}}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Appointment Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Book an Appointment</h2>
+            <div class="contact-grid">
+                <!-- Form Container -->
+                <div class="contact-form-container">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your appointment request has been submitted. We will contact you to confirm the date and time.'); this.reset();">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 123-4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle">Vehicle Model</label>
+                                <input type="text" id="vehicle" class="form-control" placeholder="e.g., 2023 Porsche 911" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Select Service</label>
+                            <select id="service" class="form-control" style="background-color: #16161a; color: var(--text-primary);" required>
+                                <option value="" disabled selected>Choose an Accessory Category...</option>
+                                <option value="lighting">Custom LED & Ambient Lighting</option>
+                                <option value="audio">Premium Audio & Infotainment</option>
+                                <option value="seat_covers">Luxury Seat Covers & Cabin Styling</option>
+                                <option value="alloy_wheels">Alloy Wheels & Exterior Trim</option>
+                                <option value="others">Other Premium Accessories</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date</label>
+                                <input type="date" id="date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Preferred Time</label>
+                                <input type="time" id="time" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project details / Notes</label>
+                            <textarea id="message" class="form-control" placeholder="Describe your dream project builds or requirements..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Request Appointment</button>
+                    </form>
+                </div>
+
+                <!-- Info Column -->
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <!-- Mail SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Email Us</h4>
+                            <p>carcraft.rajkot@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <!-- Map Pin SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Visit Our Store</h4>
+                            <p>Nakshatra 6, Shop No. 4, Ground Floor</p>
+                            <p>Opp. Pinevinta Hotel, Gondal Road, Rajkot - 360002</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <!-- Phone SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <h4>Call / WhatsApp Us</h4>
+                            <p>+91 63560 04747 / +91 70699 58198</p>
+                            <p>Mon - Sat: 9:00 AM - 8:00 PM | Sun: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="newsletter-text">
+                    <h2>Join the Inner Circle</h2>
+                    <p>Subscribe to stay updated on our latest high-end upgrades and product arrivals.</p>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!'); this.reset();">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 CarCraft Rajkot. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#contact">Book Consultation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container (Not used but kept for markup layout safety) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-container" id="chatbot-container">
+        <!-- Floating Chat Icon (FAB) -->
+        <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Toggle Chatbot">
+            <svg viewBox="0 0 24 24" class="chat-icon">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <svg viewBox="0 0 24 24" class="close-icon" style="display: none;">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-avatar">🤖</span>
+                    <div>
+                        <h3>CarCraft Advisor</h3>
+                        <span class="chat-status"><span class="status-dot"></span>Online</span>
+                    </div>
+                </div>
+                <button class="chat-close-btn" id="chat-close-btn" aria-label="Close Chat">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai">
+                    <div class="message-content">
+                        Hello! Welcome to CarCraft Customization. 🚗 I'm your project advisor. How can I help you design your dream build today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Replies -->
+            <div class="chat-quick-replies" id="chat-quick-replies">
+                <button class="quick-reply-btn" data-query="Tell me about your Custom Lighting setups">💡 Custom Lighting</button>
+                <button class="quick-reply-btn" data-query="What premium audio installations do you offer?">🔊 Premium Audio</button>
+                <button class="quick-reply-btn" data-query="How can I request a quote for my customization project?">💵 Get Project Quote</button>
+            </div>
+
+            <form class="chat-input-area" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required>
+                <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send Message">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Client-side Script -->
+    <script>
+        // Active Navigation Link Highlighting on Scroll
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id') || '';
+                }
+            });
+
+            navLinks.forEach(link => {
+                if (link.classList.contains('nav-link')) {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // --- AI Chatbot Client Logic ---
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const chatCloseBtn = document.getElementById('chat-close-btn');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const quickReplyButtons = document.querySelectorAll('.quick-reply-btn');
+        const chatIcon = chatbotToggle.querySelector('.chat-icon');
+        const closeIcon = chatbotToggle.querySelector('.close-icon');
+
+        // Toggle Chat Window
+        function toggleChat() {
+            const isActive = chatWindow.classList.toggle('active');
+            if (isActive) {
+                chatIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+                chatInput.focus();
+            } else {
+                chatIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        }
+
+        chatbotToggle.addEventListener('click', toggleChat);
+        chatCloseBtn.addEventListener('click', toggleChat);
+
+        // Append a message to the chat container
+        function appendMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Auto scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send message to the backend Go API
+        async function sendMessage(text) {
+            if (!text || text.trim() === "") return;
+            
+            // 1. Add user message
+            appendMessage('user', text);
+
+            // 2. Show Typing Indicator
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'message ai typing-indicator-container';
+            typingIndicator.innerHTML = `
+                <div class="message-content typing-indicator">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingIndicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                // 3. Post to Go server bridge endpoint
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                // 4. Remove Typing Indicator
+                typingIndicator.remove();
+
+                if (!response.ok) {
+                    throw new Error("HTTP error " + response.status);
+                }
+
+                const data = await response.json();
+                
+                // 5. Render AI response
+                if (data.error) {
+                    appendMessage('ai', data.error);
+                } else {
+                    appendMessage('ai', data.reply);
+                }
+            } catch (err) {
+                // Remove indicator on error
+                typingIndicator.remove();
+                console.error("Chat API error:", err);
+                appendMessage('ai', "Our AI assistant is momentarily offline. Please check your connection or try again later.");
+            }
+        }
+
+        // Handle Form Submission
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value;
+            chatInput.value = '';
+            sendMessage(text);
+        });
+
+        // Handle Quick Reply Clicks
+        quickReplyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const query = button.getAttribute('data-query');
+                sendMessage(query);
+            });
+        });
+    </script>
+</body>
+</html>
